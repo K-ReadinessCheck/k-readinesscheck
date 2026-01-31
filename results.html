@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Results | Korea Readiness Check</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <nav class="glass">
+        <div class="container nav-container">
+            <div style="display: flex; flex-direction: column;">
+                <a href="index.html" class="logo">K-Readiness<span>Check</span></a>
+                <span
+                    style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: -5px;">Powered
+                    by The Korean Academy</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="quiz.html">Retake Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 15vh;">
+        <div class="container">
+            <div class="glass reveal" style="padding: 4rem; max-width: 900px; margin: 0 auto; text-align: center;">
+                <h1 id="result-title" style="font-size: 3rem; color: var(--accent); margin-bottom: 2rem;">Analyzing
+                    Profile...</h1>
+
+                <div id="result-content" style="display: none;">
+                    <div style="font-size: 1.5rem; margin-bottom: 3rem; line-height: 1.4;" id="result-desc"></div>
+
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; text-align: left;">
+                        <div class="glass" style="padding: 2rem; border-color: rgba(138, 79, 255, 0.2);">
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;"><i
+                                    class="fas fa-exclamation-triangle"></i> Identified Gaps</h3>
+                            <ul id="gaps-list" style="list-style: none; opacity: 0.9;">
+                                <!-- Gaps injected by JS -->
+                            </ul>
+                        </div>
+                        <div class="glass" style="padding: 2rem; border-color: rgba(0, 242, 255, 0.2);">
+                            <h3 style="color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-lightbulb"></i>
+                                Immediate Fixes</h3>
+                            <ul id="fixes-list" style="list-style: none; opacity: 0.9;">
+                                <!-- Fixes injected by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: rgba(138, 79, 255, 0.05); padding: 3rem; border-radius: 24px; border: 1px solid var(--primary); margin-bottom: 2rem;">
+                        <h2 style="margin-bottom: 1.5rem;">Ready for the Next Level?</h2>
+                        <p style="margin-bottom: 2.5rem; opacity: 0.8;">Most students fail because they fix the wrong
+                            things. Let us tell you exactly what professors in Korea are looking for.</p>
+                        <a href="services.html" class="cta-button">🚀 See Detailed Guidance Options</a>
+                    </div>
+
+                    <div id="scholarship-section">
+                        <!-- Scholarship offer injected here -->
+                    </div>
+
+                    <div class="glass"
+                        style="padding: 3rem; border-radius: 24px; border: 2px solid var(--primary); margin-top: 3rem;">
+                        <h2 style="margin-bottom: 1.5rem; text-align: center;">🎟️ Scholarship Calculator</h2>
+                        <p style="text-align: center; margin-bottom: 2rem; opacity: 0.8;">Apply your coupon below to see
+                            your final discounted fee.</p>
+
+                        <div
+                            style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 500px; margin: 0 auto;">
+                            <div style="text-align: left;">
+                                <label
+                                    style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 700;">Select
+                                    Program</label>
+                                <select id="program-select"
+                                    style="width: 100%; padding: 1rem; background: #FFFFFF; border: 1px solid var(--glass-border); color: var(--text); border-radius: 12px; font-family: inherit;">
+                                    <option value="15000">3-Month Korean Language (₹15,000)</option>
+                                    <option value="6000">3-Month Research Lab (₹6,000)</option>
+                                </select>
+                            </div>
+                            <div style="text-align: left;">
+                                <label
+                                    style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 700;">Enter
+                                    Coupon Code</label>
+                                <input type="text" id="coupon-input" placeholder="Paste your code here..."
+                                    style="width: 100%; padding: 1rem; background: #FFFFFF; border: 1px solid var(--glass-border); color: var(--text); border-radius: 12px; font-family: inherit;">
+                            </div>
+                            <button onclick="calculateScholarship()" class="cta-button" style="width: 100%;">Calculate
+                                My Discount</button>
+
+                            <div id="calculator-result"
+                                style="display: none; padding: 2rem; background: rgba(255, 255, 255, 0.05); border-radius: 16px; border: 1px dashed var(--accent); margin-top: 1rem; text-align: center;">
+                                <p id="calc-breakdown" style="font-size: 0.95rem; margin-bottom: 0.5rem;"></p>
+                                <h3 id="calc-final-price"
+                                    style="font-size: 2.2rem; margin-bottom: 1rem; color: var(--accent);"></h3>
+                                <p style="font-size: 0.8rem; opacity: 0.9; color: var(--accent-gold); font-weight: 700;"
+                                    id="calc-bonus"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass"
+                        style="padding: 3rem; border-radius: 24px; border: 1px solid var(--glass-border); margin-top: 3rem; text-align: left;">
+                        <h2 style="margin-bottom: 1.5rem;">🚀 Final Admission Steps</h2>
+                        <p style="margin-bottom: 2rem; line-height: 1.6;">To secure your scholarship and admission,
+                            follow these steps immediately:</p>
+                        <ol style="margin-bottom: 3rem; padding-left: 1.5rem; opacity: 0.9;">
+                            <li style="margin-bottom: 1rem;">Take a <strong>SCREENSHOT</strong> of your generated Coupon
+                                Code and the Calculator Result above.</li>
+                            <li style="margin-bottom: 1rem;">Email the screenshot to <a
+                                    href="mailto:admission@thekoreanacad.com"
+                                    style="color: var(--accent); font-weight: 700;">admission@thekoreanacad.com</a>.
+                            </li>
+                            <li style="margin-bottom: 1rem;">Our team will reply with your official admission letter and
+                                payment details.</li>
+                        </ol>
+
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="https://thekoreanacad.com" target="_blank" class="cta-button"
+                                style="flex: 1; min-width: 200px; font-size: 0.9rem; text-align: center;">Visit The
+                                Korean Academy</a>
+                            <a href="https://caai-lab.github.io/" target="_blank" class="cta-button"
+                                style="flex: 1; min-width: 200px; font-size: 0.9rem; background: var(--glass); border: 1px solid var(--glass-border); text-align: center;">Visit
+                                CAAI Research Lab</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Korea Readiness Check. Powered by **The Korean Academy**.</p>
+            <p class="footer-disclaimer">Not affiliated with GKS or NIIED. Independent advisory service.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Wait for script.js to load or handle results directly
+            if (window.location.pathname.includes('results.html')) {
+                setTimeout(processResults, 1000); // Small delay for effect
+            }
+        });
+    </script>
+</body>
+
+</html>

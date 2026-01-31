@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment | Korea Readiness Check</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div style="display: flex; flex-direction: column;">
+                <a href="index.html" class="logo">K-Readiness<span>Check</span></a>
+                <span
+                    style="font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: -5px;">Powered
+                    by The Korean Academy</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="quiz.html">Assessment</a>
+                <a href="services.html">Services</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 15vh;">
+        <div class="container">
+            <div id="quiz-container" class="glass reveal"
+                style="padding: 4rem; max-width: 800px; margin: 0 auto; min-height: 500px; display: flex; flex-direction: column; justify-content: center;">
+                <div id="quiz-start">
+                    <h2 style="margin-bottom: 1.5rem; color: var(--accent);">Ready to find out?</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2.5rem; opacity: 0.8;">This assessment takes about 2
+                        minutes. Please answer honestly for the most accurate gap analysis.</p>
+                    <button onclick="startQuiz()" class="cta-button">🚀 Start Assessment</button>
+                </div>
+                <div id="quiz-questions" style="display: none;">
+                    <!-- Questions injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Korea Readiness Check. Powered by **The Korean Academy**.</p>
+            <p class="footer-disclaimer">Not affiliated with GKS or NIIED. Independent advisory service.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Ensure quiz starts if needed or handle internal page logic
+        if (typeof startQuiz === 'undefined') {
+            console.error('Quiz logic not loaded');
+        }
+    </script>
+</body>
+
+</html>
